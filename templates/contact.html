@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <!-- Page Info -->
+    <div class="page-info-section page-info" style="background: #111; border-bottom: 1px solid #333;">
+        <div class="container">
+            <div class="site-breadcrumb">
+                <a href="{% url 'index' %}" style="color: #aaa;">Accueil</a> / 
+                <span style="color: #D4AF37;">Contact</span>
+            </div>
+        </div>
+    </div>
+    <!-- Page Info end -->
+
+    <!-- Page -->
+    <div class="page-area contact-page" style="background: #000;">
+        <div class="container spad">
+            <div class="text-center">
+                <h4 class="contact-title" style="color: #D4AF37; font-family: 'Playfair Display', serif;">Contactez-nous</h4>
+            </div>
+            <form class="contact-form">
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" placeholder="Prénom *" style="background: #222; border: 1px solid #444; color: #fff;"> 
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" placeholder="Nom *" style="background: #222; border: 1px solid #444; color: #fff;"> 
+                    </div>
+                    <div class="col-md-12">
+                        <input type="text" placeholder="Sujet" style="background: #222; border: 1px solid #444; color: #fff;">
+                        <textarea placeholder="Message" style="background: #222; border: 1px solid #444; color: #fff;"></textarea>
+                        <div class="text-center">
+                            <button class="site-btn">Envoyer</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="container contact-info-warp">
+            <div class="contact-card" style="background: #111; border: 1px solid #333;">
+                <div class="contact-info">
+                    <h4 style="color: #D4AF37;">Livraison & Retours</h4>
+                    <p style="color: #fff;">Téléphone:    +225 01 02 03 04</p>
+                    <p style="color: #fff;">Email:   contact@elitemarket.com</p>
+                </div>
+                <div class="contact-info">
+                    <h4 style="color: #D4AF37;">Informations</h4>
+                    <p style="color: #fff;">Téléphone:    +225 01 02 03 04</p>
+                    <p style="color: #fff;">Email:   contact@elitemarket.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="map-area">
+            <div class="map" id="map-canvas" style="background: #222;"></div>
+        </div>
+    </div> 
+    <!-- Page end -->
+{% endblock %}

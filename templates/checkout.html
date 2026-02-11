@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <!-- Page Info -->
+    <div class="page-info-section page-info" style="background: #111; border-bottom: 1px solid #333;">
+        <div class="container">
+            <div class="site-breadcrumb">
+                <a href="{% url 'index' %}" style="color: #aaa;">Accueil</a> / 
+                <span style="color: #D4AF37;">Caisse</span>
+            </div>
+        </div>
+    </div>
+    <!-- Page Info end -->
+
+    <!-- Page -->
+    <div class="page-area cart-page spad" style="background: #000;">
+        <div class="container">
+            <form class="checkout-form">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h4 class="checkout-title" style="color: #D4AF37; font-family: 'Playfair Display', serif;">Adresse de facturation</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" placeholder="Prénom *" style="background: #222; border: 1px solid #444; color: #fff;">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" placeholder="Nom *" style="background: #222; border: 1px solid #444; color: #fff;">
+                            </div>
+                            <div class="col-md-12">
+                                <input type="text" placeholder="Entreprise" style="background: #222; border: 1px solid #444; color: #fff;">
+                                <select style="background: #222; border: 1px solid #444; color: #fff;">
+                                    <option>Pays *</option>
+                                    <option>France</option>
+                                    <option>Côte d'Ivoire</option>
+                                </select>
+                                <input type="text" placeholder="Adresse *" style="background: #222; border: 1px solid #444; color: #fff;">
+                                <input type="text" style="background: #222; border: 1px solid #444; color: #fff;">
+                                <input type="text" placeholder="Code Postal *" style="background: #222; border: 1px solid #444; color: #fff;">
+                                <select style="background: #222; border: 1px solid #444; color: #fff;">
+                                    <option>Ville *</option>
+                                </select>
+                                <select style="background: #222; border: 1px solid #444; color: #fff;">
+                                    <option>Région *</option>
+                                </select>
+                                <input type="text" placeholder="Téléphone *" style="background: #222; border: 1px solid #444; color: #fff;">
+                                <input type="email" placeholder="Email *" style="background: #222; border: 1px solid #444; color: #fff;">
+                                <div class="checkbox-items">
+                                    <div class="ci-item">
+                                        <input type="checkbox" name="a" id="tandc">
+                                        <label for="tandc" style="color: #aaa;">Conditions générales</label>
+                                    </div>
+                                    <div class="ci-item">
+                                        <input type="checkbox" name="b" id="newaccount">
+                                        <label for="newaccount" style="color: #aaa;">Créer un compte</label>
+                                        <input type="password" placeholder="Mot de passe" style="background: #222; border: 1px solid #444; color: #fff;">
+                                    </div>
+                                    <div class="ci-item">
+                                        <input type="checkbox" name="c" id="newsletter">
+                                        <label for="newsletter" style="color: #aaa;">S'inscrire à la newsletter</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="order-card" style="background: #111; border: 1px solid #333;">
+                            <div class="order-details">
+                                <div class="od-warp">
+                                    <h4 class="checkout-title" style="color: #D4AF37;">Votre commande</h4>
+                                    <table class="order-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="color: #fff;">Produit</th>
+                                                <th style="color: #fff;">Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td style="color: #aaa;">Produit Négocié</td>
+                                                <td style="color: #D4AF37;">-- €</td>
+                                            </tr>
+                                            <tr class="cart-subtotal">
+                                                <td style="color: #aaa;">Livraison</td>
+                                                <td style="color: #fff;">Gratuit</td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr class="order-total">
+                                                <th style="color: #fff;">Total</th>
+                                                <th style="color: #D4AF37;">-- €</th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                                <div class="payment-method">
+                                    <div class="pm-item">
+                                        <input type="radio" name="pm" id="one">
+                                        <label for="one" style="color: #fff;">Paypal</label>
+                                    </div>
+                                    <div class="pm-item">
+                                        <input type="radio" name="pm" id="two">
+                                        <label for="two" style="color: #fff;">Paiement à la livraison</label>
+                                    </div>
+                                    <div class="pm-item">
+                                        <input type="radio" name="pm" id="three">
+                                        <label for="three" style="color: #fff;">Carte de crédit</label>
+                                    </div>
+                                    <div class="pm-item">
+                                        <input type="radio" name="pm" id="four" checked>
+                                        <label for="four" style="color: #fff;">Virement bancaire</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="site-btn btn-full" style="background: #D4AF37; color: #000;">Commander</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Page -->
+{% endblock %}

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+	<title>Elite Market - Video Shopping & Négociation</title>
+	<meta charset="UTF-8">
+	<meta name="description" content="Elite Market - The best place for video shopping and negotiation">
+	<meta name="keywords" content="elite, market, video, shopping, negotiation">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- Favicon -->   
+	<link href="{% static 'img/favicon.ico' %}" rel="shortcut icon"/>
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700|Playfair+Display:400,700,900" rel="stylesheet">
+
+	<!-- Stylesheets -->
+	<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}"/>
+	<link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}"/>
+	<link rel="stylesheet" href="{% static 'css/owl.carousel.css' %}"/>
+	<link rel="stylesheet" href="{% static 'css/style.css' %}"/>
+	<link rel="stylesheet" href="{% static 'css/animate.css' %}"/>
+
+	<!--[if lt IE 9]>
+	  <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+	  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+	<![endif]-->
+    
+    <style>
+        /* Global Dark & Gold Theme */
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: #D4AF37;
+        }
+
+        /* Header Overrides */
+        .header-section {
+            background-color: #111;
+            border-bottom: 1px solid #333;
+        }
+        
+        .main-menu li a {
+            color: #FFF;
+        }
+        
+        .main-menu li a:hover {
+            color: #D4AF37;
+        }
+
+        /* Buttons */
+        .site-btn {
+            background-color: #D4AF37;
+            color: #000;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            border: none;
+        }
+        
+        .site-btn:hover {
+            background-color: #C5A028;
+            color: #000;
+        }
+
+        /* Custom styles for Video and Negotiation */
+        .product-item figure video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .nego-btn {
+            background-color: #D4AF37; /* Gold */
+            color: black;
+            font-weight: bold;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .nego-btn:hover {
+            background-color: #C5A028;
+            transform: scale(1.05);
+        }
+        
+        /* Modal Customization */
+        .modal-content {
+            background-color: #111 !important;
+            border: 1px solid #D4AF37;
+        }
+        .modal-header, .modal-footer {
+            border-color: #333 !important;
+        }
+        .close {
+            color: #D4AF37 !important;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+	<!-- Page Preloder -->
+	<div id="preloder">
+		<div class="loader"></div>
+	</div>
+	
+	<!-- Header section -->
+	<header class="header-section">
+		<div class="container-fluid">
+			<!-- logo -->
+			<div class="site-logo">
+				<a href="{% url 'index' %}">
+                    <h2 style="font-family: 'Playfair Display', serif; font-weight: 800; color: #fff;">ELITE <span style="color: #D4AF37;">MARKET</span></h2>
+                </a>
+			</div>
+			<!-- responsive -->
+			<div class="nav-switch">
+				<i class="fa fa-bars" style="color: #D4AF37;"></i>
+			</div>
+			<div class="header-right">
+				<a href="#" class="search"><img src="{% static 'img/icons/search.png' %}" alt="" style="filter: invert(1);"></a>
+                <a href="#" class="user-profile" style="margin-right: 20px;"><i class="fa fa-user" style="font-size: 20px; color: #fff;"></i></a>
+				<a href="{% url 'cart' %}" class="card-bag"><img src="{% static 'img/icons/bag.png' %}" alt="" style="filter: invert(1);"><span>0</span></a>
+			</div>
+			<!-- site menu removed as per instructions to purify header -->
+            <!--
+			<ul class="main-menu">
+				<li><a href="{% url 'index' %}">Accueil</a></li>
+				<li><a href="{% url 'category' %}">Boutique</a></li>
+				<li><a href="{% url 'contact' %}">Contact</a></li>
+			</ul>
+            -->
+		</div>
+	</header>
+	<!-- Header section end -->
+
+    {% block content %}{% endblock %}
+
+    <!-- Negotiation Modal (Global) -->
+    <div class="modal fade" id="negoModal" tabindex="-1" role="dialog" aria-labelledby="negoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="negoModalLabel" style="color: #D4AF37; font-family: 'Playfair Display', serif;">Négocier le prix</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body text-center">
+                    <h4 id="modalTitle" class="mb-2" style="color: #fff;">Produit</h4>
+                    <p style="color: #aaa;">Prix affiché : <span id="modalPrice" style="color: #D4AF37; font-weight: bold; font-size: 1.5rem;"></span> €</p>
+                    
+                    <div class="form-group mt-4">
+                        <label for="offerInput" style="color: #fff;">Votre meilleure offre (€)</label>
+                        <input type="number" class="form-control text-center" id="offerInput" placeholder="Ex: 50" style="background-color: #222; border: 1px solid #444; color: #D4AF37; font-size: 1.5rem; font-weight: bold;">
+                    </div>
+
+                    <div id="feedbackMessage" class="alert d-none mt-3" role="alert"></div>
+                    <input type="hidden" id="currentProductId">
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-primary nego-btn" onclick="submitOffer()" style="width: 100%;">Proposer une offre</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+	<!-- Footer top section -->	
+	<section class="footer-top-section home-footer">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-3 col-md-8 col-sm-12">
+					<div class="footer-widget about-widget">
+                        <h2 style="font-family: 'Raleway', sans-serif; font-weight: 800; color: #000; margin-bottom: 20px;">ELITE <span style="color: #D4AF37;">MARKET</span></h2>
+						<p>La première plateforme de video-shopping et de négociation en ligne. Achetez au meilleur prix.</p>
+						<div class="cards">
+							<img src="{% static 'img/cards/5.png' %}" alt="">
+							<img src="{% static 'img/cards/4.png' %}" alt="">
+							<img src="{% static 'img/cards/3.png' %}" alt="">
+							<img src="{% static 'img/cards/2.png' %}" alt="">
+							<img src="{% static 'img/cards/1.png' %}" alt="">
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-4 col-sm-6">
+					<div class="footer-widget">
+						<h6 class="fw-title">Liens Utiles</h6>
+						<ul>
+							<li><a href="#">Partenaires</a></li>
+							<li><a href="#">Vendeurs</a></li>
+							<li><a href="#">Support</a></li>
+							<li><a href="#">Conditions</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-4 col-sm-6">
+					<div class="footer-widget">
+						<h6 class="fw-title">Mon Compte</h6>
+						<ul>
+							<li><a href="#">Mes Commandes</a></li>
+							<li><a href="#">Mes Négociations</a></li>
+							<li><a href="#">Panier</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-4 col-sm-6">
+					<div class="footer-widget">
+						<h6 class="fw-title">Livraison</h6>
+						<ul>
+							<li><a href="#">Suivi</a></li>
+							<li><a href="#">Retours</a></li>
+							<li><a href="#">Frais</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-4 col-sm-6">
+					<div class="footer-widget">
+						<h6 class="fw-title">Contact</h6>
+						<div class="text-box">
+							<p>Elite Market Ltd </p>
+							<p>Abidjan, Côte d'Ivoire </p>
+							<p>+225 01 02 03 04</p>
+							<p>contact@elitemarket.com</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- Footer top section end -->	
+
+    <!-- Footer section -->
+	<footer class="footer-section">
+		<div class="container">
+			<p class="copyright">
+                Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart-o" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+            </p>
+		</div>
+	</footer>
+	<!-- Footer section end -->
+
+	<!--====== Javascripts & Jquery ======-->
+	<script src="{% static 'js/jquery-3.2.1.min.js' %}"></script>
+	<script src="{% static 'js/bootstrap.min.js' %}"></script>
+	<script src="{% static 'js/owl.carousel.min.js' %}"></script>
+	<script src="{% static 'js/mixitup.min.js' %}"></script>
+	<script src="{% static 'js/sly.min.js' %}"></script>
+	<script src="{% static 'js/jquery.nicescroll.min.js' %}"></script>
+	<script src="{% static 'js/main.js' %}"></script>
+    
+    <script>
+        // CSRF Token setup for AJAX
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+        const csrftoken = getCookie('csrftoken');
+
+        // Global Negotiation Logic
+        function openModal(id, title, price) {
+            $('#currentProductId').val(id);
+            $('#modalTitle').text(title);
+            $('#modalPrice').text(price);
+            $('#offerInput').val('');
+            $('#feedbackMessage').addClass('d-none').removeClass('alert-success alert-danger');
+            $('#negoModal').modal('show');
+        }
+
+        async function submitOffer() {
+            const productId = $('#currentProductId').val();
+            const offer = $('#offerInput').val();
+
+            if (!offer) return;
+
+            // Visual feedback during request
+            const btn = $('.nego-btn');
+            const originalText = btn.text();
+            btn.text('Vérification...').prop('disabled', true);
+
+            try {
+                const response = await fetch('/api/negocier/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrftoken
+                    },
+                    body: JSON.stringify({
+                        produit_id: productId,
+                        offre: offer
+                    })
+                });
+
+                const data = await response.json();
+                const feedback = $('#feedbackMessage');
+                
+                feedback.removeClass('d-none alert-success alert-danger');
+                feedback.text(data.message);
+
+                if (data.statut === 'ACCEPTE') {
+                    feedback.addClass('alert-success');
+                    // Optional: Add confetti or success sound here
+                } else {
+                    feedback.addClass('alert-danger');
+                }
+
+            } catch (error) {
+                console.error('Erreur:', error);
+                $('#feedbackMessage').removeClass('d-none').addClass('alert-danger').text("Une erreur est survenue.");
+            } finally {
+                 btn.text(originalText).prop('disabled', false);
+            }
+        }
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

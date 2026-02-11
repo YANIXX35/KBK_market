@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <!-- Page Info -->
+    <div class="page-info-section page-info" style="background: #111; border-bottom: 1px solid #333;">
+        <div class="container">
+            <div class="site-breadcrumb">
+                <a href="{% url 'index' %}" style="color: #aaa;">Accueil</a> / 
+                <span style="color: #D4AF37;">Mes Négociations</span>
+            </div>
+        </div>
+    </div>
+    <!-- Page Info end -->
+
+    <!-- Page -->
+    <div class="page-area cart-page spad" style="background: #000; min-height: 80vh;">
+        <div class="container">
+            <h2 style="color: #D4AF37; margin-bottom: 30px; font-family: 'Playfair Display', serif;">Historique des Négociations</h2>
+            
+            <div class="cart-table">
+                <table style="background: #111; border: 1px solid #333; width: 100%;">
+                    <thead>
+                        <tr style="background: #222;">
+                            <th class="product-th" style="color: #D4AF37; padding: 15px;">Produit</th>
+                            <th style="color: #D4AF37; padding: 15px;">Prix Public</th>
+                            <th style="color: #D4AF37; padding: 15px;">Votre Offre</th>
+                            <th style="color: #D4AF37; padding: 15px;">Statut</th>
+                            <th class="total-th" style="color: #D4AF37; padding: 15px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for nego in negociations %}
+                        <tr style="border-bottom: 1px solid #333;">
+                            <td class="product-col" style="padding: 15px;">
+                                {% if nego.produit.video or nego.produit.external_video_url %}
+                                    <div style="width: 70px; height: 70px; background: #333; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 10px; border-radius: 5px;">
+                                       {% if nego.produit.external_video_url %}
+                                            <video src="{{ nego.produit.external_video_url }}" style="width: 100%; height: 100%; object-fit: cover;"></video>
+                                       {% else %}
+                                            <video src="{{ nego.produit.video.url }}" style="width: 100%; height: 100%; object-fit: cover;"></video>
+                                       {% endif %}
+                                    </div>
+                                {% else %}
+                                    <img src="{% static 'img/product/cart.jpg' %}" alt="" style="width: 70px; height: 70px; object-fit: cover; border-radius: 5px;">
+                                {% endif %}
+                                <div class="pc-title" style="display: inline-block; vertical-align: middle;">
+                                    <h4 style="color: #fff; font-size: 16px; margin: 0;">{{ nego.produit.titre }}</h4>
+                                    <a href="{% url 'product_detail' pk=nego.produit.id %}" style="color: #aaa; font-size: 12px;">Voir le produit</a>
+                                </div>
+                            </td>
+                            <td class="price-col" style="color: #fff; padding: 15px;">{{ nego.produit.prix_public }} €</td>
+                            <td class="price-col" style="color: #D4AF37; font-weight: bold; padding: 15px;">{{ nego.offre }} €</td>
+                            <td class="quy-col" style="padding: 15px;">
+                                {% if nego.statut == 'ACCEPTE' %}
+                                    <span class="badge badge-success" style="background-color: #28a745; color: #fff; padding: 5px 10px;">Accepté</span>
+                                {% elif nego.statut == 'REFUSE' %}
+                                    <span class="badge badge-danger" style="background-color: #dc3545; color: #fff; padding: 5px 10px;">Refusé</span>
+                                {% else %}
+                                    <span class="badge badge-warning" style="background-color: #ffc107; color: #000; padding: 5px 10px;">En cours</span>
+                                {% endif %}
+                            </td>
+                            <td class="total-col" style="padding: 15px;">
+                                {% if nego.statut == 'ACCEPTE' %}
+                                    <a href="{% url 'checkout' %}?nego_id={{ nego.id }}" class="site-btn" style="padding: 10px 20px; font-size: 14px;">PAYER</a>
+                                {% elif nego.statut == 'REFUSE' %}
+                                    <button class="site-btn btn-line" onclick="openModal('{{ nego.produit.id }}', '{{ nego.produit.titre|escapejs }}', '{{ nego.produit.prix_public }}')" style="padding: 10px 20px; font-size: 14px;">NOUVELLE OFFRE</button>
+                                {% else %}
+                                    <span style="color: #aaa;">Attente réponse...</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center" style="color: #aaa; padding: 50px;">
+                                Aucune négociation en cours. Allez dans la <a href="{% url 'category' %}" style="color: #D4AF37;">Boutique</a> pour commencer.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="row cart-buttons" style="margin-top: 30px;">
+                <div class="col-lg-5 col-md-5">
+                    <a href="{% url 'category' %}" class="site-btn btn-continue">Continuer le shopping</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page end -->
+{% endblock %}

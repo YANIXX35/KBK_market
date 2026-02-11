@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <!-- Live Feed Section (TikTok Style) -->
+    <section class="live-feed-section" style="position: relative; height: 85vh; width: 100%; overflow: hidden; background: #000;">
+        <!-- Background Video -->
+        <video autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;">
+            <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" type="video/mp4">
+        </video>
+        
+        <!-- Overlay Gradient -->
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, #000 0%, transparent 50%);"></div>
+
+        <!-- Content Overlay -->
+        <div class="container" style="position: absolute; bottom: 100px; left: 0; right: 0; pointer-events: none;">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h2 style="font-size: 4rem; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">NOUVELLE <span style="color: #D4AF37;">COLLECTION</span></h2>
+                    <p style="font-size: 1.5rem; color: #eee; margin-bottom: 30px;">Découvrez l'élégance réinventée. Négociez vos pièces favorites en direct.</p>
+                    <a href="#product-section" class="site-btn" style="pointer-events: auto; padding: 15px 40px; border-radius: 30px;">COMMENCER LE SHOPPING</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side Interaction Buttons -->
+        <div style="position: absolute; right: 30px; bottom: 100px; display: flex; flex-direction: column; gap: 20px; z-index: 10;">
+            <div class="text-center">
+                <div style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px); cursor: pointer;">
+                    <i class="fa fa-heart" style="color: #D4AF37; font-size: 24px;"></i>
+                </div>
+                <span style="font-size: 12px; color: #fff;">2.5k</span>
+            </div>
+            <div class="text-center">
+                 <div style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px); cursor: pointer;">
+                    <i class="fa fa-comment" style="color: #fff; font-size: 24px;"></i>
+                </div>
+                <span style="font-size: 12px; color: #fff;">142</span>
+            </div>
+            <div class="text-center">
+                 <div style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px); cursor: pointer;">
+                    <i class="fa fa-share" style="color: #fff; font-size: 24px;"></i>
+                </div>
+                <span style="font-size: 12px; color: #fff;">Share</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted Sellers Section (Circular Carousel) -->
+    <section class="sellers-section spad" style="background-color: #111; padding: 60px 0; border-bottom: 1px solid #222;">
+        <div class="container">
+            <div class="section-title text-center">
+                <h2 style="color: #D4AF37;">Vendeurs Certifiés</h2>
+                <p style="color: #888;">L'élite de la mode à votre service</p>
+            </div>
+            <div class="row justify-content-center">
+                <!-- Static Sellers for Demo -->
+                <div class="col-6 col-md-2 text-center mb-4">
+                    <div style="width: 100px; height: 100px; border-radius: 50%; border: 3px solid #D4AF37; margin: 0 auto 15px; overflow: hidden; background: #333;">
+                        <img src="https://ui-avatars.com/api/?name=Luxe+Paris&background=D4AF37&color=000" alt="Seller" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h5 style="color: #fff; font-size: 16px;">Luxe Paris</h5>
+                    <span style="color: #D4AF37; font-size: 12px;">★ 4.9</span>
+                </div>
+                <div class="col-6 col-md-2 text-center mb-4">
+                    <div style="width: 100px; height: 100px; border-radius: 50%; border: 3px solid #D4AF37; margin: 0 auto 15px; overflow: hidden; background: #333;">
+                        <img src="https://ui-avatars.com/api/?name=Gold+Ivory&background=D4AF37&color=000" alt="Seller" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h5 style="color: #fff; font-size: 16px;">Gold Ivory</h5>
+                    <span style="color: #D4AF37; font-size: 12px;">★ 5.0</span>
+                </div>
+                <div class="col-6 col-md-2 text-center mb-4">
+                     <div style="width: 100px; height: 100px; border-radius: 50%; border: 3px solid #D4AF37; margin: 0 auto 15px; overflow: hidden; background: #333;">
+                        <img src="https://ui-avatars.com/api/?name=Diamant+Noir&background=D4AF37&color=000" alt="Seller" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h5 style="color: #fff; font-size: 16px;">Diamant Noir</h5>
+                    <span style="color: #D4AF37; font-size: 12px;">★ 4.8</span>
+                </div>
+                <div class="col-6 col-md-2 text-center mb-4">
+                     <div style="width: 100px; height: 100px; border-radius: 50%; border: 3px solid #D4AF37; margin: 0 auto 15px; overflow: hidden; background: #333;">
+                        <img src="https://ui-avatars.com/api/?name=Royal+Acc&background=D4AF37&color=000" alt="Seller" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h5 style="color: #fff; font-size: 16px;">Royal Acc.</h5>
+                    <span style="color: #D4AF37; font-size: 12px;">★ 4.9</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+	<!-- Product Section (Video Shopping Grid) -->
+	<section class="product-section spad" id="product-section" style="background-color: #000;">
+		<div class="container">
+            <div class="section-title">
+                <h2>Dernières Pièces</h2>
+            </div>
+			<div class="row" id="product-filter">
+                {% for produit in produits %}
+				<div class="mix col-lg-3 col-md-6 best">
+					<div class="product-item">
+						<figure style="position: relative; overflow: hidden; border-radius: 10px;">
+                            {% if produit.video_url %}
+                            <video src="{{ produit.video_url }}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()" style="width:100%; height:400px; object-fit:cover;"></video>
+                            {% else %}
+							<img src="{% static 'img/products/1.jpg' %}" alt="" style="height: 400px; object-fit: cover;">
+                            {% endif %}
+                            
+                            {% if produit.vendeur_verifie %}
+							<div class="bache" style="position: absolute; top: 15px; right: 15px; background: #D4AF37; color: #000; padding: 5px 10px; font-weight: 800; font-size: 0.8rem; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.5);">VÉRIFIÉ</div>
+                            {% endif %}
+
+							<div class="pi-meta" style="width: 100%; bottom: 20px;">
+								<div class="pi-m-left" onclick="openModal('{{ produit.id }}', '{{ produit.titre|escapejs }}', '{{ produit.prix_public }}')" style="background: #D4AF37; color: #000; cursor: pointer; width: 100%; justify-content: center;">
+									<img src="{% static 'img/icons/eye.png' %}" alt="" style="filter: brightness(0);">
+									<p style="color: #000; font-weight: bold;">Négocier</p>
+								</div>
+							</div>
+						</figure>
+						<div class="product-info">
+							<h6 style="color: #fff;">{{ produit.titre }}</h6>
+							<p style="color: #D4AF37; font-size: 1.2rem; font-weight: bold;">{{ produit.prix_public }} €</p>
+							<button onclick="openModal('{{ produit.id }}', '{{ produit.titre|escapejs }}', '{{ produit.prix_public }}')" class="site-btn btn-line" style="width: 100%; margin-top: 10px; border: 1px solid #D4AF37; color: #D4AF37;">NÉGOCIER</button>
+						</div>
+					</div>
+				</div>
+                {% empty %}
+                <div class="col-12 text-center">
+                    <p style="color: #fff;">Aucun produit disponible pour le moment.</p>
+                </div>
+                {% endfor %}
+			</div>
+		</div>
+	</section>
+{% endblock %}
